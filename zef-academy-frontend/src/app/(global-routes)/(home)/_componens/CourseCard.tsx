@@ -143,7 +143,9 @@ export default function CourseCard({
               width: { xs: "100%", sm: 160, md: 180 },
               height: { xs: 150, sm: "auto" },
               objectFit: { xs: "cover", sm: "contain" },
+              cursor: "pointer",
             }}
+            onClick={() => router.push(`/course/${_id}`)}
             image={thumbnail.url}
             alt={title}
           />

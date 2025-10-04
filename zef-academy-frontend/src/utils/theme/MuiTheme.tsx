@@ -58,7 +58,7 @@ export const ColorModeContext = createContext<ColorModeContextType>({
 });
 
 export const useMode = (): [Theme, ColorModeContextType] => {
-  const [mode, setMode] = useState<Mode>("light");
+  const [mode, setMode] = useState<Mode>("dark");
 
   useEffect(() => {
     const storedMode = localStorage.getItem("mode") as Mode;
@@ -80,7 +80,10 @@ export const useMode = (): [Theme, ColorModeContextType] => {
     []
   );
 
-  const theme = useMemo(() => createTheme({ palette: getDesignTokens(mode) }), [mode]);
+  const theme = useMemo(
+    () => createTheme({ palette: getDesignTokens(mode) }),
+    [mode]
+  );
 
   return [theme, colorMode];
 };

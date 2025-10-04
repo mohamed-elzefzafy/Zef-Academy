@@ -1,6 +1,7 @@
 "use client";
 import {
   Box,
+  Chip,
   Container,
   IconButton,
   Stack,
@@ -127,6 +128,7 @@ const ProfilePage = ({ params }: { params: Promise<{ userId: string }> }) => {
             }}
           >
             <Typography
+              component="span"
               sx={{
                 fontSize: { xs: "16px", md: "20px" },
               }}
@@ -141,10 +143,11 @@ const ProfilePage = ({ params }: { params: Promise<{ userId: string }> }) => {
               >
                 name :
               </Typography>{" "}
-              {user?.firstName + " " + user?.lastName}
+              <Chip label={user?.firstName + " " + user?.lastName} color="warning"/>
             </Typography>
 
             <Typography
+              component="span"
               sx={{
                 fontSize: { xs: "16px", md: "20px" },
               }}
@@ -159,7 +162,7 @@ const ProfilePage = ({ params }: { params: Promise<{ userId: string }> }) => {
               >
                 email :
               </Typography>{" "}
-              {user?.email}
+              <Chip label={user?.email} color="warning"/>
             </Typography>
           </Box>
 
@@ -193,18 +196,20 @@ const ProfilePage = ({ params }: { params: Promise<{ userId: string }> }) => {
               </Typography>
 
               <Typography
+                component="span"
                 sx={{
                   fontSize: { xs: "16px", md: "20px" },
                   fontWeight: "bold",
                   color: "secondary.main",
                 }}
               >
-                : {user?.createdAt.substring(0, 10)}
+                  :  <Chip label={user?.createdAt.substring(0, 10)} color="warning"/>
               </Typography>
             </Stack>
 
             {user?.role !== "user" && (
               <Typography
+                component="span"
                 sx={{
                   fontSize: { xs: "16px", md: "20px" },
                 }}
@@ -219,7 +224,7 @@ const ProfilePage = ({ params }: { params: Promise<{ userId: string }> }) => {
                 >
                   role :
                 </Typography>{" "}
-                {user?.role}
+                    <Chip label={user?.role} color="error"/>
               </Typography>
             )}
           </Box>

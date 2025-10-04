@@ -1,6 +1,6 @@
 import { ICourse } from "@/types/course";
 import { ILectureResponse } from "@/types/lecture";
-import { Typography } from "@mui/material";
+import { Chip, Typography } from "@mui/material";
 import { Box, Stack } from "@mui/system";
 import Image from "next/image";
 import Link from "next/link";
@@ -67,7 +67,8 @@ const CourseData = ({
               instructor
             </Typography>{" "}
             <Link href={`/profile/${course?.instructor._id}`}>
-              : {course.instructor.firstName + " " + course.instructor.lastName}
+          :  <Chip label={ course.instructor.firstName + " " + course.instructor.lastName} color="success"/>
+            
             </Link>
           </Typography>
 
@@ -86,7 +87,8 @@ const CourseData = ({
             >
               category
             </Typography>{" "}
-            : {course.category.title}
+            
+          :  <Chip label={course.category.title} color="success"/>
           </Typography>
         </Box>
 
@@ -119,7 +121,7 @@ const CourseData = ({
             >
               created at
             </Typography>{" "}
-            : {course?.createdAt.substring(0, 10)}
+            :  <Chip label={course?.createdAt.substring(0, 10)} color="success"/>
           </Typography>
 
           <Typography
@@ -138,7 +140,7 @@ const CourseData = ({
             >
               total course length
             </Typography>{" "}
-            : {course?.videosLength} hours
+            :  <Chip label={course?.videosLength +" " + "hours"} color="success"/>
           </Typography>
         </Box>
 
